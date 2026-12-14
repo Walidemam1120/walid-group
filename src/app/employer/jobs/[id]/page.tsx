@@ -7,6 +7,7 @@ import { activeSubscription } from '@/lib/data';
 import { govLabel, payTypeLabel, statusLabel } from '@/lib/constants';
 import { money, timeAgo } from '@/lib/format';
 import { BackLink, Chip, EmptyState, Notice, PageTitle, Stars } from '@/components/ui';
+import { Icon } from '@/components/icon';
 import { closeJob, decideApplication } from '@/actions/employer';
 import { messageWorker } from '@/actions/messages';
 
@@ -100,7 +101,7 @@ export default async function EmployerJobPage({
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={a.photo} alt="" className="h-full w-full object-cover" />
                     ) : (
-                      <span aria-hidden>👷</span>
+                      <Icon name="user" className="h-5 w-5 text-brand-700" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -121,10 +122,10 @@ export default async function EmployerJobPage({
                   <form action={messageWorker}>
                     <input type="hidden" name="worker_id" value={a.worker_id} />
                     <input type="hidden" name="job_id" value={job.id} />
-                    <button className="btn-secondary w-full btn-sm">💬 {T('راسل العامل', 'Message the worker')}</button>
+                    <button className="btn-secondary w-full btn-sm"><Icon name="chat" className="h-4 w-4" /> {T('راسل العامل', 'Message the worker')}</button>
                   </form>
                   {showContacts && a.phone ? (
-                    <a href={`tel:${a.phone}`} className="btn-ghost w-full btn-sm" dir="ltr">📞 {displayPhone(a.phone)}</a>
+                    <a href={`tel:${a.phone}`} className="btn-ghost w-full btn-sm" dir="ltr"><Icon name="phone" className="h-4 w-4" /> {displayPhone(a.phone)}</a>
                   ) : null}
                 </div>
 

@@ -5,6 +5,7 @@ import { q } from '@/lib/db';
 import { activeSubscription, categories } from '@/lib/data';
 import { GOVERNORATES } from '@/lib/constants';
 import { Chip, EmptyState, Notice, PageTitle, Stars } from '@/components/ui';
+import { Icon } from '@/components/icon';
 import { sendOffer } from '@/actions/employer';
 import { messageWorker } from '@/actions/messages';
 
@@ -84,7 +85,7 @@ export default async function WorkersPage({ searchParams }: { searchParams: Prom
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={w.photo} alt="" className="h-full w-full object-cover" />
                   ) : (
-                    <span aria-hidden>👷</span>
+                    <Icon name="user" className="h-5 w-5 text-brand-700" />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -109,10 +110,10 @@ export default async function WorkersPage({ searchParams }: { searchParams: Prom
                   <form action={messageWorker}>
                     <input type="hidden" name="worker_id" value={w.id} />
                     <input type="hidden" name="back" value="/employer/workers" />
-                    <button className="btn-secondary w-full btn-sm">💬 {T('راسل', 'Message')}</button>
+                    <button className="btn-secondary w-full btn-sm"><Icon name="chat" className="h-4 w-4" /> {T('راسل', 'Message')}</button>
                   </form>
                   {w.phone ? (
-                    <a href={`tel:${w.phone}`} className="btn-ghost w-full btn-sm" dir="ltr">📞 {displayPhone(w.phone)}</a>
+                    <a href={`tel:${w.phone}`} className="btn-ghost w-full btn-sm" dir="ltr"><Icon name="phone" className="h-4 w-4" /> {displayPhone(w.phone)}</a>
                   ) : null}
                 </div>
               ) : null}

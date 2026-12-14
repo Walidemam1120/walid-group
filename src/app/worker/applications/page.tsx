@@ -5,6 +5,7 @@ import { q } from '@/lib/db';
 import { govLabel, statusLabel } from '@/lib/constants';
 import { timeAgo } from '@/lib/format';
 import { EmptyState, PageTitle } from '@/components/ui';
+import { Icon } from '@/components/icon';
 import { withdrawApplication } from '@/actions/worker';
 
 export const dynamic = 'force-dynamic';
@@ -52,7 +53,7 @@ export default async function ApplicationsPage() {
               </p>
               <p className="mt-2 text-sm font-bold text-ink-900">{statusLabel(r.status, lang)}</p>
               {r.status === 'accepted' ? (
-                <a href={`tel:${r.contact_phone}`} className="btn-primary mt-3 w-full btn-sm" dir="ltr">📞 {displayPhone(r.contact_phone)}</a>
+                <a href={`tel:${r.contact_phone}`} className="btn-primary mt-3 w-full btn-sm" dir="ltr"><Icon name="phone" className="h-4 w-4" /> {displayPhone(r.contact_phone)}</a>
               ) : null}
               {r.status === 'pending' ? (
                 <form action={withdrawApplication} className="mt-3">

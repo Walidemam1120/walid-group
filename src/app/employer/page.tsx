@@ -6,6 +6,7 @@ import { postingGate } from '@/lib/data';
 import { dateShort, daysLeft, timeAgo } from '@/lib/format';
 import { statusLabel } from '@/lib/constants';
 import { Chip, EmptyState, Notice, PageTitle } from '@/components/ui';
+import { Icon } from '@/components/icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -80,8 +81,8 @@ export default async function EmployerHome() {
       ) : null}
 
       <div className="grid grid-cols-2 gap-2">
-        <Link href="/employer/jobs/new" className="btn-primary">{T('➕ انشر وظيفة', '➕ Post a job')}</Link>
-        <Link href="/employer/workers" className="btn-secondary">{T('🔎 دوّر على عمال', '🔎 Find workers')}</Link>
+        <Link href="/employer/jobs/new" className="btn-primary"><Icon name="plus" className="h-5 w-5" /> {T('انشر وظيفة', 'Post a job')}</Link>
+        <Link href="/employer/workers" className="btn-secondary"><Icon name="search" className="h-5 w-5" /> {T('دوّر على عمال', 'Find workers')}</Link>
       </div>
 
       <section className="space-y-2">

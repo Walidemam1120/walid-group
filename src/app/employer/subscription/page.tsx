@@ -62,7 +62,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
               {T(`وظائف مفتوحة: ${gate.openJobs} من ${sub.max_active_jobs}`, `Open jobs: ${gate.openJobs} of ${sub.max_active_jobs}`)}
             </p>
             <p className="mt-1 text-sm text-ink-700">
-              {sub.can_browse_workers ? T('✔ ملفات العمال وأرقامهم متاحة', '✔ Worker profiles and numbers unlocked') : T('✖ ملفات العمال مقفولة في الباقة دي', '✖ Worker profiles locked on this plan')}
+              {sub.can_browse_workers ? T('ملفات العمال وأرقامهم متاحة ✓', 'Worker profiles and numbers unlocked ✓') : T('ملفات العمال مقفولة في الباقة دي', 'Worker profiles locked on this plan')}
             </p>
           </>
         ) : (

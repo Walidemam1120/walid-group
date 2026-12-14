@@ -6,6 +6,7 @@ import { postingGate } from '@/lib/data';
 import { govLabel } from '@/lib/constants';
 import { money, timeAgo } from '@/lib/format';
 import { EmptyState, Notice, PageTitle } from '@/components/ui';
+import { Icon } from '@/components/icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,7 +35,7 @@ export default async function EmployerJobsPage() {
       </div>
 
       {gate.allowed ? (
-        <Link href="/employer/jobs/new" className="btn-primary w-full text-lg">{T('➕ وظيفة جديدة', '➕ New job')}</Link>
+        <Link href="/employer/jobs/new" className="btn-primary w-full text-lg"><Icon name="plus" className="h-5 w-5" /> {T('وظيفة جديدة', 'New job')}</Link>
       ) : (
         <Notice tone="warn">
           {T('مش هتقدر تنشر وظيفة دلوقتي. ', 'You cannot post a job right now. ')}

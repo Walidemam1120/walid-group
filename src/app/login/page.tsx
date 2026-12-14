@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getLang, tr } from '@/lib/i18n';
 import { PageTitle } from '@/components/ui';
+import { Icon } from '@/components/icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,7 +16,7 @@ export default async function LoginChooser() {
       </PageTitle>
 
       <Link href="/web/login" className="card block p-4">
-        <p className="text-2xl" aria-hidden>🌐</p>
+        <Icon name="globe" className="h-7 w-7 text-brand-700" />
         <p className="mt-1 text-lg font-bold text-ink-900">{T('دخول عادي (إيميل أو موبايل)', 'Normal sign-in (email or mobile)')}</p>
         <p className="mt-1 text-sm leading-6 text-ink-500">
           {T('لللي بيفتح من أي متصفح. إيميل وباسورد، أو موبايل وكود.', 'For any browser: email and password, or mobile and a code.')}
@@ -23,7 +24,7 @@ export default async function LoginChooser() {
       </Link>
 
       <Link href="/pi/login" className="card block p-4">
-        <p className="text-2xl" aria-hidden>π</p>
+        <Icon name="pi" className="h-7 w-7 text-brand-700" />
         <p className="mt-1 text-lg font-bold text-ink-900">{T('دخول بحساب الباي', 'Sign in with Pi')}</p>
         <p className="mt-1 text-sm leading-6 text-ink-500">
           {T('جوه متصفح الباي، من غير إيميل ولا باسورد.', 'Inside the Pi Browser, with no email or password.')}

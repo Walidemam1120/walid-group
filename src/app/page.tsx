@@ -4,6 +4,7 @@ import { getSession } from '@/lib/auth';
 import { q, one } from '@/lib/db';
 import { APP_NAME_AR, APP_NAME_EN } from '@/lib/constants';
 import { EmptyState } from '@/components/ui';
+import { Icon } from '@/components/icon';
 import { JobCard, type JobRow } from '@/components/job-card';
 
 export const dynamic = 'force-dynamic';
@@ -48,15 +49,15 @@ export default async function Home() {
         </div>
         <div className="grid gap-3 p-4">
           {user?.role === 'worker' ? (
-            <Link href="/jobs" className="btn-primary text-xl">🔎 {T('دوّر على شغل', 'Find work')}</Link>
+            <Link href="/jobs" className="btn-primary text-xl"><Icon name="search" className="h-6 w-6" /> {T('دوّر على شغل', 'Find work')}</Link>
           ) : user?.role === 'employer' ? (
-            <Link href="/employer/jobs/new" className="btn-primary text-xl">➕ {T('انشر وظيفة', 'Post a job')}</Link>
+            <Link href="/employer/jobs/new" className="btn-primary text-xl"><Icon name="plus" className="h-6 w-6" /> {T('انشر وظيفة', 'Post a job')}</Link>
           ) : user?.role === 'admin' ? (
-            <Link href="/admin" className="btn-primary text-xl">📊 {T('لوحة التحكم', 'Dashboard')}</Link>
+            <Link href="/admin" className="btn-primary text-xl"><Icon name="chart" className="h-6 w-6" /> {T('لوحة التحكم', 'Dashboard')}</Link>
           ) : (
             <>
-              <Link href="/web/signup?role=worker" className="btn-primary text-xl">👷 {T('أنا بدوّر على شغل', 'I am looking for work')}</Link>
-              <Link href="/web/signup?role=employer" className="btn-secondary text-xl">🏢 {T('أنا محتاج عمالة', 'I need workers')}</Link>
+              <Link href="/web/signup?role=worker" className="btn-primary text-xl"><Icon name="user" className="h-6 w-6" /> {T('أنا بدوّر على شغل', 'I am looking for work')}</Link>
+              <Link href="/web/signup?role=employer" className="btn-secondary text-xl"><Icon name="building" className="h-6 w-6" /> {T('أنا محتاج عمالة', 'I need workers')}</Link>
               <Link href="/pi/login" className="btn-ghost text-sm">π {T('دخول بحساب الباي', 'Sign in with Pi')}</Link>
             </>
           )}
@@ -106,9 +107,9 @@ export default async function Home() {
       <section className="card space-y-3 p-4">
         <h2 className="text-lg font-bold text-ink-900">{T('إزاي بيشتغل', 'How it works')}</h2>
         <ol className="space-y-2 text-sm leading-6 text-ink-700">
-          <li>1️⃣ {T('اعمل حساب (ويب أو باي) واختار: بدوّر على شغل ولا محتاج عمالة.', 'Create an account (web or Pi) and pick: looking for work, or hiring.')}</li>
-          <li>2️⃣ {T('صاحب العمل ينشر الوظيفة، والباحث يشوفها ويقدّم بضغطة واحدة.', 'An employer posts a job; a worker sees it and applies with one tap.')}</li>
-          <li>3️⃣ {T('تتكلموا مع بعض بالرسائل جوه التطبيق، ولما الطلب يتقبل بيظهر رقم التواصل.', 'You message each other inside the app, and the phone number shows once an application is accepted.')}</li>
+          <li><span className="me-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">1</span> {T('اعمل حساب (ويب أو باي) واختار: بدوّر على شغل ولا محتاج عمالة.', 'Create an account (web or Pi) and pick: looking for work, or hiring.')}</li>
+          <li><span className="me-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">2</span> {T('صاحب العمل ينشر الوظيفة، والباحث يشوفها ويقدّم بضغطة واحدة.', 'An employer posts a job; a worker sees it and applies with one tap.')}</li>
+          <li><span className="me-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">3</span> {T('تتكلموا مع بعض بالرسائل جوه التطبيق، ولما الطلب يتقبل بيظهر رقم التواصل.', 'You message each other inside the app, and the phone number shows once an application is accepted.')}</li>
         </ol>
         <p className="rounded-2xl bg-brand-50 px-3 py-2 text-xs leading-6 text-brand-700">
           {T(

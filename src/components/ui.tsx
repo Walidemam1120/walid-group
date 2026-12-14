@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Icon, iconFor } from './icon';
 
 export function EmptyState({ icon, title, hint, action }: { icon: string; title: string; hint?: string; action?: ReactNode }) {
   return (
     <div className="card px-6 py-10 text-center">
-      <div className="text-4xl" aria-hidden>{icon}</div>
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+        <Icon name={iconFor(icon)} className="h-7 w-7" />
+      </div>
       <p className="mt-3 text-lg font-semibold text-ink-900">{title}</p>
       {hint ? <p className="mt-1.5 text-sm leading-6 text-ink-500">{hint}</p> : null}
       {action ? <div className="mt-5 flex justify-center">{action}</div> : null}

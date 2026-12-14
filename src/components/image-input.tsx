@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { Icon } from './icon';
 
 /** Resizes an image in the browser and puts the data URL in a hidden input. Keeps uploads small (no storage service needed). */
 export function ImageInput({
@@ -54,7 +55,7 @@ export function ImageInput({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={value} alt="" className="h-full w-full object-cover" />
           ) : (
-            <span aria-hidden>📷</span>
+            <Icon name="camera" className="h-7 w-7 text-ink-300" />
           )}
         </div>
         <div className="flex flex-col gap-1">

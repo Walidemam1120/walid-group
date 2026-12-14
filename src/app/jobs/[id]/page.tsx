@@ -6,6 +6,7 @@ import { one, q } from '@/lib/db';
 import { govLabel, payTypeLabel, REPORT_REASONS, statusLabel } from '@/lib/constants';
 import { money, dateShort } from '@/lib/format';
 import { BackLink, Chip, Notice, Stars } from '@/components/ui';
+import { Icon } from '@/components/icon';
 import { applyToJob, withdrawApplication } from '@/actions/worker';
 import { messageEmployer } from '@/actions/messages';
 import { submitReport } from '@/actions/common';
@@ -115,10 +116,10 @@ export default async function JobPage({
               ) : null}
               <form action={messageEmployer}>
                 <input type="hidden" name="job_id" value={job.id} />
-                <button className="btn-secondary w-full">💬 {T('راسل صاحب العمل', 'Message the employer')}</button>
+                <button className="btn-secondary w-full"><Icon name="chat" className="h-5 w-5" /> {T('راسل صاحب العمل', 'Message the employer')}</button>
               </form>
               {application.status === 'accepted' ? (
-                <a href={`tel:${job.contact_phone}`} className="btn-primary w-full">📞 {T('كلم صاحب العمل', 'Call the employer')}</a>
+                <a href={`tel:${job.contact_phone}`} className="btn-primary w-full"><Icon name="phone" className="h-5 w-5" /> {T('كلم صاحب العمل', 'Call the employer')}</a>
               ) : null}
             </div>
           ) : (

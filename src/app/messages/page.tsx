@@ -4,6 +4,7 @@ import { requireUser } from '@/lib/auth';
 import { q } from '@/lib/db';
 import { timeAgo } from '@/lib/format';
 import { EmptyState, PageTitle } from '@/components/ui';
+import { Icon } from '@/components/icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -53,7 +54,7 @@ export default async function MessagesPage() {
             const name = user.role === 'worker' ? r.company_name || r.other_name : r.other_name;
             return (
               <Link key={r.id} href={`/messages/${r.id}`} className="flex items-start gap-3 px-4 py-3">
-                <span className="mt-0.5 text-xl" aria-hidden>💬</span>
+                <Icon name="chat" className="mt-0.5 h-5 w-5 text-brand-700" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2">
                     <span className="truncate text-sm font-bold text-ink-900">{name}</span>

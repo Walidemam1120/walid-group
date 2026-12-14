@@ -21,7 +21,7 @@ async function newPage() {
   return page;
 }
 async function shot(page, name) {
-  await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true });
+  await page.screenshot({ path: `${OUT}/${name}.png` });
   log('shot', name);
 }
 async function setValue(page, selector, value) {

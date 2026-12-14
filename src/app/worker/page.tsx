@@ -5,6 +5,7 @@ import { one, q } from '@/lib/db';
 import { govLabel, statusLabel } from '@/lib/constants';
 import { timeAgo } from '@/lib/format';
 import { Chip, EmptyState, Notice, PageTitle, Stars } from '@/components/ui';
+import { Icon } from '@/components/icon';
 import { respondOffer } from '@/actions/worker';
 
 export const dynamic = 'force-dynamic';
@@ -70,7 +71,7 @@ export default async function WorkerHome({ searchParams }: { searchParams: Promi
               // eslint-disable-next-line @next/next/no-img-element
               <img src={profile.photo} alt="" className="h-full w-full object-cover" />
             ) : (
-              <span aria-hidden>👷</span>
+              <Icon name="user" className="h-6 w-6 text-brand-700" />
             )}
           </div>
           <div className="min-w-0">

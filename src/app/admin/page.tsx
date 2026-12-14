@@ -4,6 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { one, q } from '@/lib/db';
 import { govLabel } from '@/lib/constants';
 import { PageTitle } from '@/components/ui';
+import { Icon } from '@/components/icon';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,12 +31,12 @@ export default async function AdminHome() {
   );
 
   const cards = [
-    { label: T('المستخدمون', 'Users'), value: stats?.users, href: '/admin/users', icon: '👥' },
-    { label: T('وظائف مفتوحة', 'Open jobs'), value: stats?.open_jobs, href: '/admin/jobs', icon: '📋' },
-    { label: T('اشتراكات فعّالة', 'Active plans'), value: stats?.subs, href: '/admin/requests', icon: '💳' },
-    { label: T('طلبات دفع', 'Payment requests'), value: stats?.pending_requests, href: '/admin/requests', icon: '🧾' },
-    { label: T('بلاغات مفتوحة', 'Open reports'), value: stats?.open_reports, href: '/admin/reports', icon: '🚩' },
-    { label: T('طلبات تقديم', 'Applications'), value: stats?.applications, href: '/admin/jobs', icon: '📨' },
+    { label: T('المستخدمون', 'Users'), value: stats?.users, href: '/admin/users', icon: 'users' },
+    { label: T('وظائف مفتوحة', 'Open jobs'), value: stats?.open_jobs, href: '/admin/jobs', icon: 'list' },
+    { label: T('اشتراكات فعّالة', 'Active plans'), value: stats?.subs, href: '/admin/requests', icon: 'card' },
+    { label: T('طلبات دفع', 'Payment requests'), value: stats?.pending_requests, href: '/admin/requests', icon: 'receipt' },
+    { label: T('بلاغات مفتوحة', 'Open reports'), value: stats?.open_reports, href: '/admin/reports', icon: 'flag' },
+    { label: T('طلبات تقديم', 'Applications'), value: stats?.applications, href: '/admin/jobs', icon: 'mail' },
   ];
 
   return (
@@ -45,7 +46,7 @@ export default async function AdminHome() {
       <div className="grid grid-cols-2 gap-2">
         {cards.map((c) => (
           <Link key={c.label} href={c.href} className="card px-4 py-3">
-            <p className="text-2xl" aria-hidden>{c.icon}</p>
+            <Icon name={c.icon} className="h-6 w-6 text-brand-700" />
             <p className="mt-1 text-2xl font-black text-brand-700">{Number(c.value || 0)}</p>
             <p className="text-xs text-ink-500">{c.label}</p>
           </Link>
