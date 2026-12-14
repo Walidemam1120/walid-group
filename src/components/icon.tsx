@@ -2,7 +2,7 @@ const PATHS: Record<string, string> = {
   jobs: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4.35-4.35',
   home: 'M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5',
   mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
-  chat: 'M21 12a8 8 0 1 1-3.2-6.4M21 4v5h-5',
+  chat: 'M4 5h16v11H9l-5 4zM8 9h8M8 12.5h5',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0',
   building: 'M4 21V5l8-3v19M12 21h8V9l-8-4M7 8h2M7 12h2M7 16h2M15 11h2M15 15h2',
   card: 'M3 7h18v10H3zM3 11h18',
