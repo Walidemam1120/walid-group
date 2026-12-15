@@ -9,9 +9,10 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
   if (process.env.DATABASE_URL) return NextResponse.next();
   const { pathname } = request.nextUrl;
-  if (pathname === '/setup' || pathname.startsWith('/_next') || pathname === '/favicon.ico') {
-    return NextResponse.next();
-  }
+  // Pages that never touch the database keep working before it is connected.
+  const open = pathname === '/setup' || pathname === '/login' || pathname === '/favicon.ico'
+    || pathname.startsWith('/_next') || pathname.startsWith('/web/') || pathname.startsWith('/pi/');
+  if (open) return NextResponse.next();
   return NextResponse.rewrite(new URL('/setup', request.url));
 }
 

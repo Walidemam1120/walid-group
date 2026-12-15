@@ -16,10 +16,10 @@ export default function SetupPage() {
       </div>
       <div className="card p-5">
         <p className="text-sm font-bold text-ink-900">خطوات التشغيل</p>
-        <ol className="mt-2 space-y-1.5 text-sm leading-7 text-ink-700">
-          <li>1. Vercel → المشروع → Storage → Create Database → Neon (Free) → Connect.</li>
-          <li>2. Vercel بيضيف DATABASE_URL تلقائياً، وبعدها Redeploy.</li>
-          <li>3. الجداول بتتعمل لوحدها وقت البناء (db/schema.sql).</li>
+        <ol className="mt-2 space-y-2 text-sm leading-7 text-ink-700">
+          <li><span className="font-bold">١.</span> من لوحة Vercel افتح المشروع، بعدها تبويب Storage، بعدها Create Database، واختار Neon بخطة Free، وبعدها Connect.</li>
+          <li><span className="font-bold">٢.</span> Vercel بيضيف المتغير DATABASE_URL لوحده، وبعدها اعمل Redeploy من تبويب Deployments.</li>
+          <li><span className="font-bold">٣.</span> الجداول بتتعمل لوحدها وقت البناء من ملف db/schema.sql.</li>
         </ol>
       </div>
     </div>
