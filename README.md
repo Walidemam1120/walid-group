@@ -68,3 +68,4 @@ npm run dev           # http://localhost:3100
 4. Payment is manual by design for the MVP; there is no online gateway yet.
 5. Pi payments are not implemented: subscriptions are paid by InstaPay / Vodafone Cash. Pi is a sign-in path here, not a payment rail.
 wel
+walid group.
