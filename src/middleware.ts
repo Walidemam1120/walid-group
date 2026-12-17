@@ -16,4 +16,4 @@ export function middleware(request: NextRequest) {
   return NextResponse.rewrite(new URL('/setup', request.url));
 }
 
-export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'] };
+export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico|validation-key\\.txt).*)'] };
